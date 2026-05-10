@@ -54,7 +54,7 @@ public class Biblioteca {
 
                         switch (opcion) {
 
-                            case 1:{
+                            case 1: {
                                 System.out.println("\nREGISTRAR AUTOR \n");
 
                                 System.out.print("Ingrese el numero de cedula: ");
@@ -98,10 +98,10 @@ public class Biblioteca {
                                 break;
                             }
 
-                            case 2:{
+                            case 2: {
                                 if (!autores.isEmpty()) {
                                     System.out.println("\nTUS AUTORES REGISTRADOS");
-                                    for (Autor autor : autores){
+                                    for (Autor autor : autores) {
                                         System.out.println(autor);
                                     }
                                 } else {
@@ -110,11 +110,11 @@ public class Biblioteca {
                                 break;
                             }
 
-                            case 3:{
+                            case 3: {
                                 System.out.println("\nVolviendo...:)");
                                 break;
                             }
-                     
+
                         }
 
                     } while (opcion != 3);
@@ -137,7 +137,7 @@ public class Biblioteca {
 
                         switch (opcion) {
 
-                            case 1:{
+                            case 1: {
                                 System.out.println("\nREGISTRAR LIBRO \n");
 
                                 if (!autores.isEmpty()) {
@@ -186,10 +186,10 @@ public class Biblioteca {
                                 break;
                             }
 
-                            case 2:{
+                            case 2: {
                                 if (!libros.isEmpty()) {
                                     System.out.println("\nTUS LIBROS REGISTRADOS");
-                                    for (Libro libro : libros){
+                                    for (Libro libro : libros) {
                                         System.out.println(libro);
                                     }
                                 } else {
@@ -198,7 +198,7 @@ public class Biblioteca {
                                 break;
                             }
 
-                            case 3:{
+                            case 3: {
                                 System.out.println("\nVolviendo...");
                                 break;
                             }
@@ -224,21 +224,21 @@ public class Biblioteca {
 
                         switch (opcion) {
 
-                            case 1:{
+                            case 1: {
                                 System.out.println("\nREGISTRAR BIBLIOTECARIO \n");
-                   
+
                                 System.out.print("Ingrese el numero de cedula: ");
                                 String cedula = entrada.nextLine();
-                    
+
                                 System.out.print("Ingrese el nombre: ");
                                 String nombre = entrada.nextLine();
-                    
+
                                 System.out.print("Ingrese el apellido: ");
                                 String apellido = entrada.nextLine();
-                    
+
                                 System.out.print("Ingrese el numero de telefono: ");
                                 String telefono = entrada.nextLine();
-                    
+
                                 System.out.print("Ingrese el dia de nacimiento: ");
                                 int dia = entrada.nextInt();
 
@@ -248,29 +248,29 @@ public class Biblioteca {
                                 System.out.print("Ingrese el año de nacimiento: ");
                                 int anio = entrada.nextInt();
                                 entrada.nextLine();
-                   
+
                                 java.util.Date fNacimiento = new java.util.Date(anio - 1900, mes - 1, dia);
-                    
-                                System.out.print("Ingrese el codigo del empleado: ");
+
+                                System.out.print("Ingrese el codigo del bibliotecario: ");
                                 String codigo = entrada.nextLine();
-                    
-                                System.out.print("Ingrese el turno del empleado: ");
+
+                                System.out.print("Ingrese el turno del bibliotecario: ");
                                 String turno = entrada.nextLine();
-                    
-                                System.out.print("Ingrese cargo del empleado: ");
+
+                                System.out.print("Ingrese cargo del bibliotecario: ");
                                 String cargo = entrada.nextLine();
-                    
+
                                 Bibliotecario bibliotecario = new Bibliotecario(cedula, nombre, apellido, telefono, fNacimiento, codigo, turno, cargo);
                                 bibliotecarios.add(bibliotecario);
-                    
+
                                 System.out.println("Se guardo su bibliotecario :) ");
                                 break;
                             }
-                            
-                            case 2:{
+
+                            case 2: {
                                 if (!bibliotecarios.isEmpty()) {
                                     System.out.println("\nTUS BIBLIOTECARIOS REGISTRADOS");
-                                    for (Bibliotecario bibliotecario : bibliotecarios){
+                                    for (Bibliotecario bibliotecario : bibliotecarios) {
                                         System.out.println(bibliotecario);
                                     }
                                 } else {
@@ -278,8 +278,8 @@ public class Biblioteca {
                                 }
                                 break;
                             }
-                            
-                            case 3:{
+
+                            case 3: {
                                 System.out.println("\nVolviendo...");
                                 break;
                             }
@@ -306,7 +306,7 @@ public class Biblioteca {
 
                         switch (opcion) {
 
-                            case 1:{
+                            case 1: {
                                 System.out.println("\nREGISTRAR USUARIO \n");
 
                                 System.out.print("Ingrese el numero de cedula: ");
@@ -356,68 +356,87 @@ public class Biblioteca {
                                 break;
                             }
 
-                            case 2:{
+                            case 2: {
                                 System.out.println("\n Solicitar Prestamo \n");
 
-                                if (!usuarios.isEmpty()) {
+                                System.out.print("Ingrese cedula del usuario: ");
+                                String cusuario = entrada.nextLine();
 
-                                    System.out.println("Ingrese cedula del usuario: ");
-                                    String cusuario = entrada.nextLine();
+                                System.out.print("Ingrese cedula bibliotecario: ");
+                                String cbibliotecario = entrada.nextLine();
 
-                                    System.out.println("cedula bibliotecario: ");
-                                    String cbibliotecario = entrada.nextLine();
+                                System.out.print("ISBN del libro: ");
+                                String isbn = entrada.nextLine();
 
-                                    System.out.println("ISBN del libro: ");
-                                    String isbn = entrada.nextLine();
+                                Usuario usuarioEncontrado = null;
+                                Bibliotecario bibliotecarioEncontrado = null;
+                                Libro libroEncontrado = null;
 
-                                    Usuario usuarioEncontrado = null;
-                                    Bibliotecario bibliotecarioEncontrado = null;
-                                    Libro libroEncontrado = null;
-
-                                    for (Usuario usua : usuarios) {
-                                        if (usua.getCedula().equals(cusuario)) {
-                                            usuarioEncontrado = usua;
-                                            break;
-                                        }
+// BUSCAR USUARIO
+                                for (Usuario usua : usuarios) {
+                                    if (usua.getCedula().equals(cusuario)) {
+                                        usuarioEncontrado = usua;
+                                        break;
                                     }
+                                }
 
-                                    for (Bibliotecario bibli : bibliotecarios) {
-                                        if (bibli.getCedula().equals(cbibliotecario)) {
-                                            bibliotecarioEncontrado = bibli;
-                                            break;
-                                        }
+// BUSCAR BIBLIOTECARIO
+                                for (Bibliotecario bibli : bibliotecarios) {
+                                    if (bibli.getCedula().equals(cbibliotecario)) {
+                                        bibliotecarioEncontrado = bibli;
+                                        break;
                                     }
+                                }
 
-                                    for (Libro lib : libros) {
-                                        if (lib.getIsbn().equals(isbn)) {
-                                            libroEncontrado = lib;
-                                            break;
-                                        }
+// BUSCAR LIBRO
+                                for (Libro lib : libros) {
+                                    if (lib.getIsbn().equals(isbn)) {
+                                        libroEncontrado = lib;
+                                        break;
                                     }
+                                }
 
-                                    if (usuarioEncontrado != null
-                                            && bibliotecarioEncontrado != null
-                                            && libroEncontrado != null) {
+// VALIDACIÓN DETALLADA
+                                if (usuarioEncontrado == null) {
+                                    System.out.println("Usuario no encontrado");
+                                }
 
-                                        ArrayList<Libro> listaLibros = new ArrayList<>();
-                                        listaLibros.add(libroEncontrado);
+                                if (bibliotecarioEncontrado == null) {
+                                    System.out.println("Bibliotecario no encontrado");
+                                }
 
-                                        usuarioEncontrado.crearPrestamo(
-                                                new Date(),
-                                                new Date(),
-                                                bibliotecarioEncontrado,
-                                                listaLibros
-                                        );
-                                    }
+                                if (libroEncontrado == null) {
+                                    System.out.println("Libro no encontrado");
+                                }
+
+// CREAR PRÉSTAMO SOLO SI TODO EXISTE
+                                if (usuarioEncontrado != null
+                                        && bibliotecarioEncontrado != null
+                                        && libroEncontrado != null) {
+
+                                    ArrayList<Libro> listaLibros = new ArrayList<>();
+                                    listaLibros.add(libroEncontrado);
+
+                                    Date fechaSalida = new Date();
+                                    Date fechaLimite = new Date(fechaSalida.getTime() + (7L * 24 * 60 * 60 * 1000));
+
+                                    Prestamo prestamo = usuarioEncontrado.crearPrestamo(
+                                            fechaSalida,
+                                            fechaLimite,
+                                            bibliotecarioEncontrado,
+                                            listaLibros
+                                    );
+
+                                    System.out.println("Préstamo creado correctamente");
                                 }
                                 break;
                             }
-                                
+                            
                             case 3:{
                                 if (!usuarios.isEmpty()) {
                                     System.out.println("\nTUS USUARIOS REGISTRADOS");
-                                    for (Usuario usuario : usuarios){
-                                    System.out.println(usuario);
+                                    for (Usuario usuario : usuarios) {
+                                        System.out.println(usuario);
                                     }
                                 } else {
                                     System.out.println("\nNo existe usuario.");
@@ -425,14 +444,13 @@ public class Biblioteca {
                                 break;
                             }
 
-                            case 4:{
+                            case 4: {
                                 System.out.println("\nVolviendo...:)");
                                 break;
                             }
                         }
 
                     } while (opcion != 4);
-                    
 
                 }
                 break;
@@ -454,7 +472,7 @@ public class Biblioteca {
                     Bibliotecario bibliotecarioEncontrado = null;
                     Prestamo prestamoEncontrado = null;
 
-                    // buscar usuario
+// buscar usuario
                     for (Usuario u : usuarios) {
                         if (u.getCedula().equals(cedulaUsuario)) {
                             usuarioEncontrado = u;
@@ -462,7 +480,7 @@ public class Biblioteca {
                         }
                     }
 
-                    // buscar bibliotecario
+// buscar bibliotecario
                     for (Bibliotecario b : bibliotecarios) {
                         if (b.getCodigo().equals(codigoBibliotecario)) {
                             bibliotecarioEncontrado = b;
@@ -470,7 +488,7 @@ public class Biblioteca {
                         }
                     }
 
-                    // buscar prestamo dentro del usuario (COMPOSICION)
+// buscar prestamo dentro del usuario (COMPOSICIÓN)
                     if (usuarioEncontrado != null) {
                         for (Prestamo p : usuarioEncontrado.getprestamos()) {
                             for (Libro l : p.getLibros()) {
@@ -485,7 +503,7 @@ public class Biblioteca {
                         }
                     }
 
-                    // llama al metodo 
+// validar y ejecutar devolución
                     if (bibliotecarioEncontrado != null && prestamoEncontrado != null) {
 
                         bibliotecarioEncontrado.registrarDevolucion(prestamoEncontrado);
@@ -499,15 +517,6 @@ public class Biblioteca {
                     break;
                 }
 
-                case 6:{
-                    System.out.println("\nUsted a salido del sistema :) ");
-                    break;
-                }
-                
-                default:{
-                    System.out.println("\nError datos invalidos");
-                    break; 
-                }
             }
 
         } while (opcion != 6);

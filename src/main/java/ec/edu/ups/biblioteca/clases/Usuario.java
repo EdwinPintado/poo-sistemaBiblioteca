@@ -5,29 +5,27 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
-/**
- *
- * @author kevin and Edwin
- */
+public class Usuario extends Persona {
 
-public class Usuario extends Persona  {
     private String correoElectronico;
     private String direccion;
-    
-    
-    // composicion entre usuario y prestamo instancia al prestamo 
+
+    // composicion entre usuario y prestamo
     private List<Prestamo> prestamos;
-    
 
-    public Usuario(String cedula, String nombre, String apellido, String telefono, Date fNacimiento, String correo, String direccion1) {
-        this.prestamos = new ArrayList<>();
-    }
+    public Usuario(String cedula,
+                   String nombre,
+                   String apellido,
+                   String telefono,
+                   Date fNacimiento,
+                   String correo,
+                   String direccion) {
 
-    
-    public Usuario(String correoElectronico, String direccion, String cedula, String nombre, String apellido, String telefono, Date fechaNacimiento) {
-        super(cedula, nombre, apellido, telefono, fechaNacimiento);
-        this.correoElectronico = correoElectronico;
+        super(cedula, nombre, apellido, telefono, fNacimiento);
+
+        this.correoElectronico = correo;
         this.direccion = direccion;
+
         this.prestamos = new ArrayList<>();
     }
 
@@ -45,38 +43,40 @@ public class Usuario extends Persona  {
 
     public void setDireccion(String direccion) {
         this.direccion = direccion;
-    }   
-    
-    
-    
-    
-    // como tenemos la composiscion aqui se agrega el prestamo por eso este metodo
-    
-    
-    public Prestamo crearPrestamo(Date fechaSalida,
-                               Date fechaLimite,
-                               Bibliotecario bibliotecario,
-                               List<Libro> libros) {
-
-    Prestamo prestamo = new Prestamo(
-            fechaSalida,
-            null,
-            fechaLimite,
-            bibliotecario,
-            this,
-            libros
-    );
-
-    prestamos.add(prestamo);
-    return prestamo;
     }
-    
+
+    public Prestamo crearPrestamo(Date fechaSalida,
+                                  Date fechaLimite,
+                                  Bibliotecario bibliotecario,
+                                  List<Libro> libros) {
+
+        Prestamo prestamo = new Prestamo(
+                fechaSalida,
+                null,
+                fechaLimite,
+                bibliotecario,
+                this,
+                libros
+        );
+
+        prestamos.add(prestamo);
+
+        return prestamo;
+    }
+
+    public List<Prestamo> getprestamos() {
+        return prestamos;
+    }
+
     
     @Override
     public String toString() {
+
         String resultado = super.toString();
-        resultado += "\nCorreoElectronico: " + correoElectronico + "\nDireccion: " + direccion + "\n";
+
+        resultado += "\nCorreoElectronico: " + correoElectronico
+                + "\nDireccion: " + direccion + "\n";
+
         return resultado;
     }
-  
 }

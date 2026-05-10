@@ -82,12 +82,5 @@ public class Prestamo {
         this.libros = libros;
     }
     
-    // lo mismo si agregamos una condicion para no salga error en el programa pq al utilizar autor si este es nulo va a salir error 
-    public String crearPrestamo(List<Libro> libros){
-        
-        if (usuario != null && libros != null){
-            return "Prestamo creado correctamente para: " + usuario.getNombre();
-        }
-        return "Prestamo creado, pero sin usuario asignado";
-    } 
+ 
 }
